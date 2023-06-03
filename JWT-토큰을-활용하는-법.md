@@ -55,6 +55,8 @@ export default function UseAuthenticatedUserInfo() {
 
 ```
 
+<br>
+<br>
 헤더에 토큰을 담아서 /test/user 로 요청을 합니다.
 
 ```java
@@ -74,9 +76,12 @@ public class UseAuthenticatedUserInfo {
 
 ```
 
+<br>
+<br>
+
 해당 엔드포인트를 처리하는 컨트롤러가 readUserInfo 메서드를 실행시킵니다.
  
-근데 뜬금없이 매개변수로 (@AuthenticationPrincipal String mbno) 라고 들어가있네요. 
+근데 뜬금없이 매개변수로 @AuthenticationPrincipal String mbno 라고 들어가있네요.
 
 ### 서블릿 필터, 스프링 시큐리티
 
@@ -96,17 +101,24 @@ JwtAuthenticationFilter 라는 서블릿 필터 클래스를 작성했었습니�
 
 스프링 부트를 사용할땐 스프링 시큐리티를 사용합니다.
 
-WebSecurityConfig 라는 클래스에서 설정을 해줍니다.
+WebSecurityConfig 라는 클래스에서 스프링 시큐리티 설정을 하고 필터를 등록합니다.
 
-그럼 서블릿 컨테이너에서 모든 API 요청마다 디스패처 서블릿으로 요청이 들어가기전 JwtAuthenticationFilter를 거치게 됩니다.
+그럼 모든 API 요청마다 디스패처 서블릿으로 들어가기전 JwtAuthenticationFilter를 거치게 됩니다.
+
+<br><br>
+
+#### JwtAuthenticationFilter 프로세스
 
 요청 헤더에서 토큰을 추출하는 parseBearerToken 메서드가 실행됩니다.
 
-토큰 값이 존재할경우 validateAndGetUserId() 메서드에 토큰값을 인자로 지정하고 호출합니다.
+토큰 값이 존재할경우 validateAndGetUserId() 메서드의 인자로 토큰 값을 지정하고 호출합니다.
 
-유효한 토큰일 경우 ( 어떤식으로 토큰 유효성을 검증하는지는 위키 맨 아래에 설명해놓겠습니다 알고 싶은 분들은 보시길 )
+유효한 토큰일 경우 ( 어떤식으로 토큰 유효성을 검증하는지는 맨 아래에 설명해놓겠습니다 알고 싶은 분들은 보시길 )
 
 토큰을 생성하는 create() 에서드에서 setSubject()의 인자로 지정했던 mbno를 반환합니다.
+
+<br>
+<br>
 
 UsernamePasswordAuthenticationToken 클래스의 생성자에 해당 mbno를 첫번째 인자로 지정하고 객체를 생성합니다.
 
@@ -115,15 +127,17 @@ UsernamePasswordAuthenticationToken 클래스의 생성자에 해당 mbno를 첫
 <br><br>
 
 ### 다시 컨트롤러로..
+이제 서블릿 필터를 거쳤으니 요청이 디스패쳐 서블릿 단계로 넘어와서 컨트롤러가 실행됩니다.
+
 UsernamePasswordAuthenticationToken 객체를 생성할때 생성자의 첫번째 매개변수로 mbno를 넣었습니다.
 
 이것이 AuthenticationPrincipal 입니다.
 
-스프링이 /test/user 요청을 처리하는 메서드를 부를때 해당 메서드에 @AuthenticationPrincipal 이 있다면
+스프링이 /test/user 요청을 처리하는 메서드를 부를때 해당 메서드의 인자로 @AuthenticationPrincipal 이 있다면
 
 UsernamePasswordAuthenticationToken 객체를 가져옵니다.
 
-이 객체에서 AuthenticationPrincipal (즉, mbno)를 가져와 컨트롤러 메서드에 자동으로 추가해줍니다.
+이 객체에서 AuthenticationPrincipal 즉, mbno를 가져와 컨트롤러 메서드에 자동으로 추가해줍니다.
 
 해당 유저의 데이터를 가져오는 Service, DAO, Repository 는 설명이 필요없을거 같아서 아래에 코드로만 보여드립니다.
 #### Service
