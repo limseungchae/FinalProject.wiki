@@ -1,6 +1,6 @@
 안녕하세요, hideonbush3 입니다.
 
-저번 위키에서는 카카오 로그인을 성공하고 jwt 토큰을 프론트로 전달하는 과정을 설명했습니다.
+[저번 위키](https://github.com/limseungchae/FinalProject/wiki/%EC%B9%B4%EC%B9%B4%EC%98%A4-%EB%A1%9C%EA%B7%B8%EC%9D%B8-%ED%94%84%EB%A1%9C%EC%84%B8%EC%8A%A4)에서는 카카오 로그인을 성공하고 jwt 토큰을 프론트로 전달하는 과정을 설명했습니다.
 
 이번 위키에서는 전달받은 jwt 토큰을 사용하는 방법을 설명합니다.
 
