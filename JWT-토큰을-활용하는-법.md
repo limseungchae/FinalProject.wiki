@@ -122,7 +122,7 @@ WebSecurityConfig 라는 클래스에서 스프링 시큐리티 설정을 하고
 
 UsernamePasswordAuthenticationToken 클래스의 생성자에 해당 mbno를 첫번째 인자로 지정하고 객체를 생성합니다.
 
-이 객체를 securityContext의 setAuthentication() 메서드의 인자로 호출하면 인증된 사용자가 됩니다.
+이 객체를 securityContext의 setAuthentication() 메서드의 인자로 지정하고 호출하면 인증된 사용자가 됩니다.
 
 <br><br>
 
