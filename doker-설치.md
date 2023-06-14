@@ -130,8 +130,26 @@ sqlplus system/bigdata2023@//localhost:1521/XE
 docker run --name jenkins-docker -d \
 -p 9562:8080 -p 50000:50000 \
 -v /home/jenkins:/var/jenkins_home \
---net=host \
+-u root \
 -e TZ=Asia/Seoul \
 -u root jenkins/jenkins:lts
 
+// 수업시간에 오래걸렸던 jenkins 플러그인도 도커를 통해 받으면 빠르다!
 
+yum install -y unzip
+
+cd /home/centos
+
+unzip jenkins_plugins_401_230610.zip
+
+rm -rf *.zip
+rm -rf *.gz
+docker cp . jenkins-docker:/var/jenkins_home/plugins
+
+ls /home/jenkins/plugins
+
+docker restart jenkins-docker
+
+// 암호 확인
+docker logs jenkins-docker
+4f4fa6e74bec4c5cbb4fd779431baefa
