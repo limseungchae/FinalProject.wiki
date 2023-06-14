@@ -127,3 +127,11 @@ sqlplus system/bigdata2023@//localhost:1521/XE
 @?/rdbms/admin/utlsampl.sql
 
 // **젠킨스 설치: 수업시간에 배포한 이미지2
+docker run --name jenkins-docker -d \
+-p 9562:8080 -p 50000:50000 \
+-v /home/jenkins:/var/jenkins_home \
+--net=host \
+-e TZ=Asia/Seoul \
+-u root jenkins/jenkins:lts
+
+
